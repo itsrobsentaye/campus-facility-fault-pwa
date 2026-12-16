@@ -1,0 +1,6 @@
+{% extends 'maintenance/base.html' %}
+{% block title %}Search reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">REPORT SEARCH</div><h1>Search results</h1><p>{% if query %}Results for “{{ query }}”{% else %}Enter a reference, issue, or location in the search box above.{% endif %}</p></div></div>
+<section class="content-card">{% if reports %}<div class="table-responsive"><table class="table app-table"><thead><tr><th>REFERENCE</th><th>ISSUE</th><th>LOCATION</th><th>STATUS</th><th></th></tr></thead><tbody>{% for report in reports %}<tr><td><a class="reference-link" href="{% url 'report_detail' report.pk %}">{{ report.reference_id }}</a></td><td>{{ report.category.name }}<small>{{ report.description|truncatechars:60 }}</small></td><td>{{ report.facility.location }}</td><td><span class="status-pill status-{{ report.status|slugify }}">{{ report.status }}</span></td><td><a class="row-arrow" href="{% url 'report_detail' report.pk %}"><i class="bi bi-arrow-up-right"></i></a></td></tr>{% endfor %}</tbody></table></div>{% elif query %}<div class="empty-state"><div class="empty-icon"><i class="bi bi-search"></i></div><h3>No matching reports</h3><p>Try a different reference number, issue description, or campus location.</p></div>{% endif %}</section>
+{% endblock %}

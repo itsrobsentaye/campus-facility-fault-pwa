@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'icons/icon-192.png' %}">
+  <title>You’re offline · CFFRMMS</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f7fa;color:#1d2c3d;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}.offline-card{width:min(100%,500px);padding:42px 38px;text-align:center;background:#fff;border:1px solid #e4eaf0;border-radius:18px;box-shadow:0 18px 55px rgba(27,48,73,.09)}.logo{width:72px;height:72px;object-fit:contain;border-radius:19px;margin-bottom:19px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#6682a0}.offline-card h1{font-size:27px;line-height:1.2;letter-spacing:-.7px;margin:9px 0}.offline-card p{color:#718093;font-size:14px;margin:10px 0 22px}.notice{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:13px 14px;background:#fff5df;border:1px solid #f2e3c0;border-radius:10px;color:#805d1d;font-size:12px;margin-bottom:21px}.notice span{font-size:17px}.retry{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;background:#2f72dc;border-radius:9px;color:white;text-decoration:none;font-weight:650;font-size:13px}.foot{margin-top:20px;color:#99a5b1;font-size:10px;letter-spacing:1px}
+    @media(max-width:480px){.offline-card{padding:32px 22px}.offline-card h1{font-size:24px}}
+  </style>
+</head>
+<body>
+  <main class="offline-card">
+    <img class="logo" src="{% static 'icons/icon-192.png' %}" alt="CFFRMMS campus icon">
+    <div class="eyebrow">CAMPUS FACILITIES PORTAL</div>
+    <h1>You’re offline</h1>
+    <p>We can’t reach CampusCare right now. Connect to the internet and try again to view current reports and maintenance updates.</p>
+    <div class="notice"><span>ⓘ</span><div>Internet access is required to submit a fault report or update maintenance work. Nothing has been submitted or changed while you’re offline.</div></div>
+    <a class="retry" href="/">Try again</a>
+    <div class="foot">CFFRMMS · CAMPUS MAINTENANCE</div>
+  </main>
+</body>
+</html>

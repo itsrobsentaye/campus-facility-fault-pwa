@@ -1,0 +1,9 @@
+{% extends 'maintenance/base.html' %}
+{% block title %}Report a fault{% endblock %}
+{% block content %}
+<div class="breadcrumb-line"><a href="{% url 'reporter_dashboard' %}">Overview</a><i class="bi bi-chevron-right"></i><span>Report a fault</span></div>
+<div class="page-heading compact"><div><div class="eyebrow">NEW MAINTENANCE REQUEST</div><h1>Report a facility fault</h1><p>Share enough detail so the campus team can locate and assess the issue.</p></div></div>
+<div class="form-layout"><section class="content-card form-card"><div class="section-title"><span class="step-number">01</span><div><h2>Fault details</h2><p>Fields marked <span class="required-star">*</span> are required</p></div></div>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include 'maintenance/partials/form_fields.html' with form=form %}<div class="upload-hint"><i class="bi bi-image"></i><span>Attach a clear photo if helpful. JPEG or PNG, up to 5 MB.</span></div><div class="form-actions"><a href="{% url 'reporter_dashboard' %}" class="btn btn-light">Cancel</a><button class="btn btn-primary"><i class="bi bi-send me-2"></i>Submit report</button></div></form></section>
+<aside class="form-aside"><div class="tip-card"><div class="tip-icon"><i class="bi bi-lightbulb"></i></div><h3>A helpful report includes</h3><ul><li>The exact building and room</li><li>What is damaged or not working</li><li>When you first noticed it</li><li>Any immediate safety concern</li></ul></div><div class="tip-card soft-blue"><div class="tip-icon"><i class="bi bi-arrow-left-right"></i></div><h3>What happens next?</h3><p>Your report receives a reference number. The Maintenance Manager reviews it and assigns a technician. You can follow every update under <a href="{% url 'my_reports' %}">My reports</a>.</p></div></aside></div>
+{% endblock %}

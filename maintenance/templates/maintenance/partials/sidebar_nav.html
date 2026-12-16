@@ -1,0 +1,15 @@
+<nav class="side-nav">
+  <span class="nav-caption">WORKSPACE</span>
+  {% if request.user.role == 'Student' or request.user.role == 'Teacher' %}
+    <a href="{% url 'reporter_dashboard' %}" class="side-link {% if request.resolver_match.url_name == 'reporter_dashboard' %}active{% endif %}"><i class="bi bi-grid-1x2"></i>Overview</a>
+    <a href="{% url 'report_create' %}" class="side-link {% if request.resolver_match.url_name == 'report_create' %}active{% endif %}"><i class="bi bi-plus-circle"></i>Report a fault</a>
+    <a href="{% url 'my_reports' %}" class="side-link {% if request.resolver_match.url_name == 'my_reports' or request.resolver_match.url_name == 'report_detail' %}active{% endif %}"><i class="bi bi-clipboard2-check"></i>My reports</a>
+  {% elif request.user.role == 'Maintenance Manager' %}
+    <a href="{% url 'manager_dashboard' %}" class="side-link"><i class="bi bi-grid-1x2"></i>Overview & queue</a>
+  {% elif request.user.role == 'Maintenance Staff' %}
+    <a href="{% url 'staff_dashboard' %}" class="side-link"><i class="bi bi-tools"></i>Assigned tasks</a>
+  {% elif request.user.role == 'Administrator' %}
+    <a href="{% url 'administrator_dashboard' %}" class="side-link"><i class="bi bi-grid-1x2"></i>System management</a>
+  {% endif %}
+  <a href="{% url 'notifications' %}" class="side-link"><i class="bi bi-bell"></i>Notifications{% if unread_notification_count %}<span class="nav-count">{{ unread_notification_count }}</span>{% endif %}</a>
+</nav>

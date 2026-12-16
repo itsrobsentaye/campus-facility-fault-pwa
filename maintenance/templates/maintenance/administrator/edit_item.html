@@ -1,0 +1,6 @@
+{% extends 'maintenance/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="breadcrumb-line"><a href="{% url 'administrator_dashboard' %}">System management</a><i class="bi bi-chevron-right"></i><span>{{ heading }}</span></div><div class="page-heading compact"><div><div class="eyebrow">SYSTEM MANAGEMENT</div><h1>{{ heading }}</h1><p>Update the selected campus record.</p></div></div>
+<section class="content-card narrow-card"><form method="post">{% csrf_token %}{% include 'maintenance/partials/form_fields.html' with form=form %}<div class="form-actions"><a href="{% url 'administrator_dashboard' %}" class="btn btn-light">Cancel</a><button class="btn btn-primary">Save changes</button></div></form></section>
+{% endblock %}

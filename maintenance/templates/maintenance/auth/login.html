@@ -1,0 +1,8 @@
+{% extends 'maintenance/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="auth-card"><a class="auth-brand" href="{% url 'login' %}"><span class="brand-mark"><i class="bi bi-buildings-fill"></i></span><span>Campus<span class="brand-light">Care</span></span></a><div class="auth-eyebrow">CAMPUS FACILITIES PORTAL</div><h1>Welcome back</h1><p class="muted">Sign in to report a fault or manage campus maintenance.</p>
+  <form method="post">{% csrf_token %}{% include 'maintenance/partials/form_fields.html' with form=form %}<button class="btn btn-primary btn-lg w-100 mt-2">Sign in <i class="bi bi-arrow-right ms-2"></i></button></form>
+  <p class="auth-switch">New to CampusCare? <a href="{% url 'register' %}">Create a reporter account</a></p>
+</div><div class="auth-side-note"><i class="bi bi-shield-check"></i> Secure access for students, teachers, and facilities teams</div>
+{% endblock %}
